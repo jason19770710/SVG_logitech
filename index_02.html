@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <base href="" id="base">
+    <script>
+        var isOnline = location.host.indexOf('pchomeec'); // check online
+        var urlStlye = location.host.indexOf('www'); // check url style
+        var baseTag = document.getElementById("base");
+        var loadURL; // use for jQ load & pages-link
+        var sites; // now sites
+        if (isOnline == -1) {
+            console.log('local');
+            loadURL = "";
+            baseTag.href = "";
+        } else {
+            console.log('online')
+            sitesIndex = location.pathname.split('/');
+            sites = sitesIndex[sitesIndex.indexOf('sites') + 1];
+            baseTag.href = '//a.ecimg.tw/img/sites/' + sites + '/';
+            if (isOnline && (urlStlye !== -1)) {
+                console.log('url1')
+                loadURL = 'https://www.pchomeec.tw/cdn/sites/' + sites + '/';
+            } else if (isOnline && (urlStlye == -1)) {
+                console.log('url2')
+                loadURL = 'https://' + sites + '.pchomeec.tw/cdn/sites/' + sites + '/';
+            }
+        }
+    </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>羅技旗艦館 │ PChome 24h購物</title>
+    <meta name="title" content="羅技旗艦館 │ PChome 24h購物">
+    <meta name="keywords" content="羅技,Logitech,PChome,24h購物,旗艦館">
+    <meta name="description"
+        content="網路家庭旗下PChome24h購物，攜手羅技公司，於PChome24h購物設立羅技品牌旗艦館，PChome24h購物取得原廠授權的直營網購平台，且享有全台24小時、台北巿6小時到貨服務。">
+    <meta property="og:title" content="羅技旗艦館 │ PChome 24h購物">
+    <meta property="og:description"
+        content="網路家庭旗下PChome24h購物，攜手羅技公司，於PChome24h購物設立羅技品牌旗艦館，PChome24h購物取得原廠授權的直營網購平台，且享有全台24小時、台北巿6小時到貨服務。">
+    <meta property="og:image" content="https://a.ecimg.tw/css/2016/style/img/v201607/sitelogo/h24.png">
+    <meta property="og:url" content="https://logitech.pchomeec.tw/sites/logitech/">
+
+    <link rel="apple-touch-icon" type="image/x-icon" href="https://e.ecimg.tw/img/icon/24-64x64.ico" sizes="64x64" />
+    <link rel="icon" type="image/x-icon" href="https://e.ecimg.tw/img/icon/24-64x64.ico" sizes="64x64" />
+    <link rel="icon" type="image/x-icon" href="https://e.ecimg.tw/img/icon/24-32x32.ico" sizes="32x32" />
+    <link rel="icon" type="image/x-icon" href="https://e.ecimg.tw/img/icon/24-16x16.ico" sizes="16x16" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="address=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, shrink-to-fit=no, user-scalable=0">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <!--CSS-->
+    <link type="text/css" rel="stylesheet" href="css/bootstrap_4.2.1.min.css">
+    <link type="text/css" rel="stylesheet" href="css/swiper.min.css">
+    <link type="text/css" rel="stylesheet" href="css/layout.css">
+    <link type="text/css" rel="stylesheet" href="css/webtheme.css">
+    <link type="text/css" rel="stylesheet" href="css/run.css">
+    <link type="text/css" rel="stylesheet" href="css/header_footer.css">
+    <link type="text/css" rel="stylesheet" href="css/20250429.css">
+    <!-- Google Tag Manager -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ 'site': '24h' });
+        window.dataLayer && window.dataLayer.push({ 'event': 'custom.event.pageview' });
+    </script>
+    <!-- Google Tag Manager -->
+    <script>(function (w, d, s, l, i) {
+            w[l] = w[l] || []; w[l].push({
+                'gtm.start':
+                    new Date().getTime(), event: 'gtm.js'
+            }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-TKSM5PF');</script>
+    <!-- End Google Tag Manager -->
+
+    <!--[if lt IE 9]>
+    	<script src="js/html5shiv.js"></script>
+    	<script src="js/respond.min.js"></script>
+    <![endif]-->
+
+    <style>
+        /* 倒數設定 */
+        .count-down {
+            margin: 60px auto 0px auto;
+            text-align: center;
+            font-size: 2.4rem;
+            font-weight: bold;
+            width: 700px;
+            height: auto;
+            color: #fff;
+            padding: 2px 12px;
+            background-color: #0094ffcc;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .count-down {
+                font-size: 2rem;
+                width: 600px;
+            }
+        }
+
+        @media only screen and (max-width: 767px) {
+            .count-down {
+                font-size: 1.8rem;
+                width: 380px;
+            }
+        }
+
+        @media only screen and (max-width: 480px) {
+
+            .count-down {
+                font-size: 1.4rem;
+                width: 300px;
+                margin-bottom: -40px;
+            }
+        }
+
+        /* 倒數設定end */
+
+
+        /* 換版身背景色或背景圖 桌機 */
+        .wrap {
+            /* 疊2張背景圖 */
+            /* background: url('img/gallery1027/bg_01.png') top center no-repeat, 
+                    url('img/gallery1027/bg_02.png') top center repeat #4a2b6a; */
+            /* 1張背景圖+底色*/
+            background: url('img/gallery1027/index_bg.jpg') top center no-repeat #92affb;
+        }
+
+        /* 背景圖＋顏色設定 手機 */
+        @media only screen and (max-width: 992px) {
+            .wrap {
+                background: url('img/gallery1027/index_bg_m.jpg') top center no-repeat #92affb;
+                background-size: 100%, 100% !important;
+            }
+        }
+
+        .Polygon {
+            width: 100%;
+            height: 100%;
+            background-color: aquamarine;
+            background: url(../img/Polygon@1x-2.7s-2419px-2000px.svg)  center top;
+        }
+    </style>
+
+
+    <!-- End Google Tag Manager (noscript) -->
+    <script src="js/vue-2023-0530.js"></script>
+
+</head>
+
+
+
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKSM5PF" height="0" width="0"
+            style="display:none;visibility:hidden"></iframe></noscript>
+
+
+    <!-- Header -->
+    <div class="header" id="top">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <div class="logo"><a href="https://24h.pchome.com.tw/"><img src="img/24hLOGO.png"></a></div>
+                <ul class="d-flex pchome_web">
+                    <li><a target="_blank" href="https://24h.pchome.com.tw/">24h購物</a></li>
+                    <li><a target="_blank" href="https://ecvip.pchome.com.tw/">顧客中心</a></li>
+                </ul>
+                <div class="header__download">
+                    <span class="header__text header__text--danger">APP下載</span>
+                    <a class="header__dropdown" href="https://24h.m.pchome.com.tw/appget.php"><img
+                            src="img/QRCode.png" /></a>
+                </div>
+            </div>
+            <ul class="d-flex pchome_member">
+                <p style="font-size: 14px;  letter-spacing:3px;">每天一起變更好</p>
+            </ul>
+        </div>
+    </div>
+    <!-- END // Header -->
+
+    <!-- 品牌 -->
+    <div class="container d-flex align-items-center justify-content-between" id="site-logo">
+        <div class="d-flex align-items-center logo_box">
+            <div class="logo"><img src="img/logitech_logo.svg"></div>
+            <h4 class="d-block pc">羅技品牌旗艦館</h4>
+        </div>
+        <!-- 小AD -->
+        <!-- <div class="slider_box">
+            <div class="swiper-container">
+                <div class="swiper-wrapper"></div>
+            </div>
+        </div> -->
+        <!-- END // 小AD -->
+    </div>
+    <!-- END // 品牌 -->
+
+    <!-- 右下角小貼紙 -->
+    <div class="popup trift">
+        <a href="https://shopping.pchome.com.tw/activity/campaign/C308572409" target="_blank"><img
+                src="img/G_popup_icon.png" class="d-block"></a>
+    </div>
+    <!-- END // 右下角小貼紙 -->
+
+    <!-- 側邊goTOP -->
+    <div class="right_box">
+        <div class="gotop">
+            <a href="#top" class="pc"><img src="img/top.svg"></a>
+            <a href="#main_slider" class="mb"><img src="img/top.svg"></a>
+        </div>
+    </div>
+    <!-- END // 側邊goTOP -->
+
+    <!-- 選單 -->
+    <div class="container navbox">
+        <nav>
+            <div class="nav_wrap">
+                <ul class="main_menu">
+                    <li>
+
+                    <li>
+                        <a href="javascript:void(0)">系列主題 <span class="aw_icon"></span></a>
+                        <ul class="dropdown sub">
+                            <dl>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR3G" target="_blank">《商務全系列》</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR0X" target="_blank">MX 商務高階</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR6L" target="_blank">ERGO 人體工學</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR5J" target="_blank">女性時尚</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR0G" target="_blank">靜音系列</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR9Z" target="_blank">APPLE適用周邊</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSARAX" target="_blank">B2B企業版(保固2年)</a>
+                                </li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR51" target="_blank">《電競全系列》</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR8P" target="_blank">輕量/雙模耳麥</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR9A" target="_blank">遊戲聯名款</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR5F" target="_blank">G5 電競入門</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR7N" target="_blank">G9 電競旗艦</a></li>
+                                <li><a href="https://24h.pchome.com.tw/store/DSAR4S" target="_blank">PRO 職業電競</a></li>
+                            </dl>
+                        </ul>
+                    </li>
+                    <li class="dp">
+                        <a href="javascript:void(0)">商品分類 <span class="aw_icon"></span></a>
+                        <ul class="dropdown sub_dp">
+                            <div class="row">
+                                <ul class="col-lg-4 col-md-6 col-12">
+                                    <dl>
+                                        <dd>羅技所有商品</dd>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR3G" target="_blank">Logitech
+                                                羅技</a></li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR51" target="_blank">Logitech G
+                                                羅技電競</a></li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR57" target="_blank">UE藍牙喇叭</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR3I" target="_blank">Jaybird
+                                                運動藍牙耳機</a></li>
+                                    </dl>
+                                </ul>
+                                <ul class="col-lg-4 col-md-6 col-12">
+                                    <dl>
+                                        <dd>Logitech滑鼠</dd>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR07" target="_blank">有線滑鼠</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR0S" target="_blank">無線滑鼠</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR1Z" target="_blank">藍牙滑鼠</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR19" target="_blank">軌跡球滑鼠</a>
+                                        </li>
+                                    </dl>
+                                </ul>
+                                <ul class="col-lg-4 col-md-6 col-12">
+                                    <dl>
+                                        <dd>Logitech鍵盤</dd>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR0L" target="_blank">有線鍵盤</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR0V" target="_blank">無線鍵盤</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR21" target="_blank">藍牙鍵盤</a>
+                                        </li>
+                                    </dl>
+                                </ul>
+                                <ul class="col-lg-4 col-md-6 col-12">
+                                    <dl>
+                                        <dd>Logitech G系列</dd>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR1L" target="_blank">有線遊戲滑鼠</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR1N" target="_blank">無線遊戲滑鼠</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR1O" target="_blank">遊戲鍵盤</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR23" target="_blank">電競耳麥</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR2T"
+                                                target="_blank">遊戲手把/方向盤</a></li>
+                                    </dl>
+                                </ul>
+                                <ul class="col-lg-4 col-md-6 col-12">
+                                    <dl>
+                                        <dd>鍵鼠組</dd>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR1K" target="_blank">有線鍵鼠組</a>
+                                        </li>
+                                        <li><a href="https://24h.pchome.com.tw/store/DSAR0O" target="_blank">無線鍵鼠組</a>
+                                        </li>
+                                    </dl>
+                                </ul>
+                            </div>
+                        </ul>
+                    </li>
+                    <!-- <li>
+                        <a href="https://www.pchomeec.tw/activity/AC61872997" target="_blank">玩轉風格</a>
+                    </li> -->
+                    <li>
+                        <a href="https://shopping.pchome.com.tw/activity/campaign/C308572409"
+                            target="_blank">羅技G電競專區</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="nav_mb d-flex align-items-center">
+                <div class="navbar-toggler">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="title_mb d-flex justify-content-center align-items-center">
+                    <img src="img/logitech_logo.svg">
+                    <h4>品牌旗鑑館</h4>
+                </div>
+            </div>
+        </nav>
+    </div>
+    <!-- END //選單 -->
+
+
+
+    <!-- 版身開始 -->
+    <div class="wrap">
+        
+            <!-- 全版輪播 -->
+            <div class="container" id="main_slider">
+                <div class="swiper-container">
+                    <div class="swiper-wrapper"></div>
+                </div>
+                <div class="swiper-pagination swiper-pagination-white"></div>
+                <div class="swiper-button-next swiper-button-white"></div>
+                <div class="swiper-button-prev swiper-button-white"></div>
+            </div>
+            <!-- END // 全版輪播 -->
+
+            <!-- <div class="count-down">
+         <count-down @time-end="message = '倒计时结束'" :end-time="endTime" />
+         <p>time</p>
+         </div>-->
+
+            <!-- 活動banner -->
+            <div class="section event_bn" style="margin: 0px;">
+
+
+                <div class="container">
+                    <div class="row">
+                        <!-- 促銷結束/爆品開始 -->
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale" href="https://ecvip.pchome.com.tw/web/prize/register&actid=OR9436617"
+                                target="_blank">
+                                <img src="img/gallery1027/event_01.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale" href="https://ecvip.pchome.com.tw/web/prize/register&actid=OR9436617"
+                                target="_blank">
+                                <img src="img/gallery1027/event_02.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale" href="https://ecvip.pchome.com.tw/web/prize/register&actid=OR4036657"
+                                target="_blank">
+                                <img src="img/gallery1027/event_03.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale" href="https://ecvip.pchome.com.tw/web/prize/register&actid=OR4036657"
+                                target="_blank">
+                                <img src="img/gallery1027/event_04.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale" href="https://www.pchomeec.tw/activity/AC61292777" target="_blank">
+                                <img src="img/gallery1027/event_05.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale"
+                                href="https://www.pchomeprime.com.tw/activity/cobrand/citi/apply.htm?n=index.html"
+                                target="_blank">
+                                <img src="img/gallery1027/event_06.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale" href="https://www.pchomeec.tw/activity/AC61292777" target="_blank">
+                                <img src="img/gallery1027/event_07.png" class="d-block">
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ani_scale">
+                            <a class="ani_scale"
+                                href="https://www.pchomeprime.com.tw/activity/cobrand/citi/apply.htm?n=index.html"
+                                target="_blank">
+                                <img src="img/gallery1027/event_08.png" class="d-block">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- 主打品第一列 start -->
+            <div class="section event_bn">
+                <div class="container">
+                    <!--標題-->
+                    <div class="col-lg-12 col-md-12 col-12">
+                        <img src="img/gallery1027/hotsale_title_01.png" class="d-block pc">
+                        <img src="img/gallery1027/hotsale_title_m_01.png" class="d-block mb">
+                    </div>
+                    <div class="row">
+                        <!--兩品 -->
+                        <div class="col-12 col-md-6">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/store/DSAR0X" target="_blank">
+                                <img src="img/gallery1027/hotsale_01.png" class="d-block ">
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/prod/DSAR4S-A900IRTPH" target="_blank">
+                                <img src="img/gallery1027/hotsale_02.png" class="d-block ">
+                            </a>
+                        </div>
+                        <!-- 兩品結束 -->
+                    </div>
+                </div>
+            </div>
+            <!-- 主打品第一列 END -->
+
+
+
+            <!-- 主打品第二列 start -->
+            <div class="section event_bn">
+                <div class="container">
+                    <!--標題-->
+                    <div class="col-lg-12 col-md-12 col-12">
+                        <img src="img/gallery1027/hotsale_title_02.png" class="d-block pc">
+                        <img src="img/gallery1027/hotsale_title_m_02.png" class="d-block mb">
+                    </div>
+                    <div class="row">
+                        <!-- 三品 -->
+                        <div class="col-12 col-md-4 col-lg-4">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/store/DSAR0X" target="_blank">
+                                <img src="img/gallery1027/hotsale_03.png" class="d-block ">
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-4 col-lg-4">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/prod/DSAR0S-A900F7PCX" target="_blank">
+                                <img src="img/gallery1027/hotsale_04.png" class="d-block ">
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-4 col-lg-4">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/prod/DSAR0S-A900GEH6T" target="_blank">
+                                <img src="img/gallery1027/hotsale_05.png" class="d-block ">
+                            </a>
+                        </div>
+                        <!-- 三品結束 -->
+                    </div>
+                </div>
+            </div>
+            <!-- 主打品第二列 END -->
+
+
+
+            <!-- 主打品第三列 start -->
+            <div class="section event_bn">
+                <div class="container">
+                    <!--標題-->
+                    <div class="col-lg-12 col-md-12 col-12">
+                        <img src="img/gallery1027/hotsale_title_03.png" class="d-block pc">
+                        <img src="img/gallery1027/hotsale_title_m_03.png" class="d-block mb">
+                    </div>
+                    <div class="row">
+                        <!-- 三品 -->
+                        <div class="col-12 col-md-4 col-lg-4">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/store/DSAR5F" target="_blank">
+                                <img src="img/gallery1027/hotsale_06.png" class="d-block ">
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-4 col-lg-4">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/store/DSAR4S" target="_blank">
+                                <img src="img/gallery1027/hotsale_07.png" class="d-block ">
+                            </a>
+                        </div>
+                        <div class="col-12 col-md-4 col-lg-4">
+                            <a class="ani_scale" href="https://24h.pchome.com.tw/store/DSAR5F" target="_blank">
+                                <img src="img/gallery1027/hotsale_08.png" class="d-block ">
+                            </a>
+                        </div>
+                        <!-- 三品結束 -->
+                    </div>
+                </div>
+            </div>
+            <!-- 主打品第三列 END -->
+
+<div class="Polygon">
+            <!-- 版塊1 超品日限時搶-->
+            <div class="section">
+                <!-- 標題圖 -->
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR0X" target="_blank">
+                        <img src="img/gallery1027/title_01.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_01.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <!-- 版身商品 -->
+                    <ul class="row promo" id="section_01"></ul>
+                    <!-- END // 版身商品 -->
+                </div>
+            </div>
+            <!-- END // 版塊1 -->
+
+            <!-- 版塊2 高效辦公 無往不利  -->
+            <div class="section ">
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR4S" target="_blank">
+                        <img src="img/gallery1027/title_02.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_02.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <ul class="row promo" id="section_02"></ul>
+                </div>
+            </div>
+            <!-- END // 版塊2 -->
+
+            <!-- 版塊3 職業電競 選手共創 -->
+            <div class="section">
+                <!-- 標題圖 -->
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR6L" target="_blank">
+                        <img src="img/gallery1027/title_03.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_03.png" class="d-block mb">
+                    </a>
+                </div>
+                <!-- END // 標題圖 -->
+                <div class="container pd_wrap">
+                    <!-- 版身商品 -->
+                    <ul class="row promo" id="section_03"></ul>
+                    <!-- END // 版身商品 -->
+                </div>
+            </div>
+            <!-- END // 版塊3 -->
+
+            <!-- 版塊4 人體工學 超舒適手感 -->
+            <div class="section">
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR5F" target="_blank">
+                        <img src="img/gallery1027/title_04.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_04.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <ul class="row promo" id="section_04"></ul>
+                </div>
+            </div>
+            <!-- END // 版塊4 -->
+
+
+
+            <!-- 版塊5 熱血玩家 銷量冠軍-->
+            <div class="section">
+                <!-- 標題圖 -->
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR5J" target="_blank">
+                        <img src="img/gallery1027/title_05.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_05.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <!-- 版身商品 -->
+                    <ul class="row promo" id="section_05"></ul>
+                    <!-- END // 版身商品 -->
+                </div>
+            </div>
+            <!-- END // 版塊5 -->
+
+            <!-- 版塊6 時尚辦公 魅力無限  -->
+            <div class="section">
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSARAM" target="_blank">
+                        <img src="img/gallery1027/title_06.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_06.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <ul class="row promo" id="section_06"></ul>
+                </div>
+            </div>
+            <!-- END // 版塊6 -->
+
+            <!-- 版塊7 飆速快感 比快更快  -->
+            <div class="section">
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR2V" target="_blank">
+                        <img src="img/gallery1027/title_07.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_07.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <ul class="row promo" id="section_07"></ul>
+                </div>
+            </div>
+            <!-- END // 版塊7 -->
+
+            <!-- 版塊8 遠端會議 世界零距離  -->
+            <div class="section">
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DSAR9Z" target="_blank">
+                        <img src="img/gallery1027/title_08.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_08.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <ul class="row promo" id="section_08"></ul>
+                </div>
+            </div>
+            <!-- END // 版塊8 -->
+
+            <!-- 版塊9 Logi for Mac 蘋果適用周邊  -->
+            <div class="section">
+                <div class="container ani_scale topp">
+                    <a href="https://24h.pchome.com.tw/store/DCAIFF" target="_blank">
+                        <img src="img/gallery1027/title_09.png" class="d-block pc">
+                        <img src="img/gallery1027/title_m_09.png" class="d-block mb">
+                    </a>
+                </div>
+                <div class="container pd_wrap">
+                    <ul class="row promo" id="section_09"></ul>
+                </div>
+            </div>
+            <!-- END // 版塊9 -->
+
+
+
+
+
+            <!-- 版身 影片 -->
+            <!--<div class="section video_wrap text-white"> <!-- 使用黑色字 請拿掉 text-white 
+            <h3><span>提升您的全方位體驗</span></h3>
+            <div class="container row mb-4">
+                <div class="col-lg-4 col-md-4 col-12">
+                    <div class="video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/cI9fkKWQUUE" data-target="#video_box">
+                        <div class="icon"><img src="img/play.svg" class="d-block"></div>
+                        <div class="overlayFade"></div>
+                        <img src="img/gallery1027/video_img_k380.jpg" class="pic d-block border">
+                    </div>
+                    <h4 class="videotxt">K380 多工藍牙鍵盤</h4>
+                </div>
+                <div class="col-lg-4 col-md-4 col-12">
+                    <div class="video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/B8Plfc1ADyk" data-target="#video_box">
+                        <div class="icon"><img src="img/play.svg" class="d-block"></div>
+                        <div class="overlayFade"></div>
+                        <img src="img/gallery1027/video_img_spotlight.jpg" class="pic d-block border">
+                    </div>
+                    <h4 class="videotxt">SPOTLIGHT™ 簡報遙控器</h4>
+                </div>
+                <div class="col-lg-4 col-md-4 col-12">
+                    <div class="video-btn" data-toggle="modal" data-src="https://www.youtube.com/embed/XsVP0VXzPS4" data-target="#video_box">
+                        <div class="icon"><img src="img/play.svg" class="d-block"></div>
+                        <div class="overlayFade"></div>
+                        <img src="img/gallery1027/video_img_g502-3.jpg" class="pic d-block border">
+                    </div>
+                    <h4 class="videotxt">G502 LIGHTSPEED 無線遊戲滑鼠</h4>
+                </div>
+            </div>
+        </div> 
+        <!-- END // 版身 影片 -->
+     </div>   
+    </div>
+    <!-- END // 版身 -->
+
+
+    <!-- 影片 -->
+    <div class="modal fade" id="video_box" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    <div class="embed-responsive embed-responsive-16by9">
+                        <iframe class="embed-responsive-item" src="" id="video" frameborder="0"
+                            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END // 影片 -->
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="d-flex justify-content-center align-items-center mb-3">
+            <div class="A_logo">
+                <img style="width: 300px; margin-top: 10px;" src="img/1-24hLOGO.png">
+            </div>
+            <span style="width:30px;"></span>
+            <span class="area_all" style="display: flex;">
+                <div class="area_1">
+                    <p class="  " style=" font-size: 20px; line-height: 40px; ">追蹤我們</p>
+                    <div class="a_1" style="display: inline-table;">
+                        <div id="aa" style="width:45px; margin-left: 5px;"><a href="https://www.facebook.com/pchome24h/"
+                                target="_blank"><img src="img/fb_new.svg"></a></div>
+                        <div id="aa2" style="width:45px; margin-left: 5px;"><a
+                                href="https://www.instagram.com/pchome24h/" target="_blank"><img
+                                    src="img/ig_new.svg"></a></div>
+                    </div>
+                    <div class="a_2" style=" display: inline-table; ">
+                        <div id="bb" style="width:45px; margin-left: 5px;"><a href="https://www.youtube.com/@PChome24h"
+                                target="_blank"><img src="img/youtube_new.svg"></a></div>
+                        <div id="bb2" style="width:45px; margin-left: 5px;"><a href="https://line.me/R/ti/p/@pchome24h"
+                                target="_blank"><img src="img/line_new.svg"></a></div>
+                    </div>
+                </div>
+                <div class="area_2" style="margin-left: 50px;">
+                    <p class=" " style="font-size: 20px; line-height: 40px; ">下載APP</p>
+                    <a href="https://24h.m.pchome.com.tw/appget.php"><img
+                            style="width:100px; display: block; height:auto;" src="img/1-QRCode.png"></a>
+                </div>
+            </span>
+
+        </div>
+        <div class="tt_1">
+            <p>本活動頁面展示之商品與贈品資訊，以銷售網頁與購物車顯示為準！</p>
+            <p>網路家庭版權所有，轉載必究</p>
+        </div>
+    </div>
+
+    <!-- END // Footer -->
+
+    <!--JS-->
+    <script type="text/javascript" src="js/jquery-3.2.1.min.js"></script>
+    <script>
+        // ----------------
+        // 右上輪播小AD
+        // 顯示請填   var showBN = 'yes';
+        // 不顯示請填 var showBN = '';
+        // ----------------
+        var smallBN = new Array();
+        var showBN = 'yes'; //是否顯示
+        smallBN = [
+            {
+                imgPC: "img/gallery1027/sbn01.jpg",
+                link: "https://www.pchomeec.tw/activity/AC60975310"
+            },
+            {
+                imgPC: "img/gallery1027/sbn02.jpg",
+                link: "http://promotion.fetnet.net/Pmt/mpay/CHUBB/index.html"
+            },
+        ];
+        var html_smallBN = '';
+        for (var i = 0; i < smallBN.length; i++) {
+            html_smallBN += '<div class="swiper-slide"><a href="' + smallBN[i]['link'] + '" target="_blank"><img src="' + smallBN[i]['imgPC'] + '"></a></div>';
+        }
+        if (showBN == 'yes') {
+            $('#site-logo .slider_box').addClass('show');
+            $('#site-logo .slider_box .swiper-wrapper').html(html_smallBN);
+        } else {
+            $('#site-logo .slider_box').addClass('hide');
+        }
+
+        // ----------------
+        // 版頭輪播Banner
+        // ----------------
+        var slider = new Array();
+        slider = [
+            {
+                imgPC: "main_01.png",
+                imgMB: "main_m_01.png",
+                link: "https://24h.pchome.com.tw/store/DSAR0X"
+            },
+            {
+                imgPC: "main_02.png",
+                imgMB: "main_m_02.png",
+                link: "https://24h.pchome.com.tw/store/DSAR2T"
+            },
+            {
+                imgPC: "main_03.png",
+                imgMB: "main_m_03.png",
+                link: "https://24h.pchome.com.tw/store/DSAR0X"
+            },
+            {
+                imgPC: "main_04.png",
+                imgMB: "main_m_04.png",
+                link: "https://24h.pchome.com.tw/prod/DSAR5F-A900IOG86F"
+            },
+            {
+                imgPC: "main_05.png",
+                imgMB: "main_m_05.png",
+                link: "https://24h.pchome.com.tw/store/DSAR6L"
+            },
+            {
+                imgPC: "main_06.png",
+                imgMB: "main_m_06.png",
+                link: "https://24h.pchome.com.tw/store/DSARAN"
+            },
+
+        ];
+        var html_slider = '';
+        for (var i = 0; i < slider.length; i++) {
+            html_slider += '<div class="swiper-slide"><a href="' + slider[i]['link'] + '" target="_blank">';
+            html_slider += '<img src="img/gallery1027/' + slider[i]['imgPC'] + '" class="pc"><img src="img/gallery1027/' + slider[i]['imgMB'] + '" class="mb"></a></div>';
+        }
+        $('#main_slider .swiper-wrapper').html(html_slider);
+
+        // ----------------
+        // 產品資訊
+        // ----------------
+        var themePD = new Array();
+        themePD = [
+
+            {
+                // (版塊1-熱銷商品 超值搶購)
+                content: [
+
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0S-A900F7PCX", //連結
+                        "pic": "img/item/master3S_0527.jpg", //品圖
+                        "hotline": "精心打造 舒適外型", //炸炸
+                        "name": "MX Master 3S<br>無線滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "$3,990", //原價
+                        "hot_price": "3,690", //熱賣價
+                    },
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0O-A900GEHAA", //連結
+                        "pic": "img/item/keyscombo.jpg", //品圖
+                        "hotline": "高效組合 智能升級", //炸炸
+                        "name": "MX KEYS S COMBO <br>無線智能鍵盤滑鼠組", //品名
+                        "note": "", //價格前小標
+                        "price": "$8,879", //原價
+                        "hot_price": "7,290", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0S-A900HSPH6", //連結
+                        "pic": "img/item/M750.jpg", //品圖
+                        "hotline": "三台裝置輕鬆切換", //炸炸
+                        "name": "M750 多工靜音<br>無線滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "1,490", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0O-1900BMBC4",
+                        "pic": $('#base').attr('href') + "img/item/k780_0527.jpg",
+                        "hotline": "整合式行動裝置立架",
+                        "name": "K780<br>跨平台無線鍵盤",
+                        "note": "",
+                        "price": "$2,490",
+                        "hot_price": "1,490",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0V-A900F7PF0",
+                        "pic": "img/item/Mechanical_Mini.jpg",
+                        "hotline": "Mini精簡便攜尺寸",
+                        "name": "MX Mechanical Mini<br>無線鍵盤 - 茶軸",
+                        "note": " ",
+                        "price": "$4,490",
+                        "hot_price": "3,990",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0S-A900GNNCC",
+                        "pic": "img/item/any2s.jpg",
+                        "hotline": "超高速捲動 跨電腦控制",
+                        "name": "MX Anywhere 2s<br>無線藍芽滑鼠",
+                        "note": " ",
+                        "price": "$2,390",
+                        "hot_price": "1,690",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR81-1900IFUHI",
+                        "pic": "img/item/K855.jpg",
+                        "hotline": "告別單色 玩轉色彩",
+                        "name": "Signature K855<br>無線鍵盤加英文鍵帽",
+                        "note": " ",
+                        "price": "",
+                        "hot_price": "2,590",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0S-A900GEH6T", //連結
+                        "pic": "img/item/AW3s_0527.jpg", //品圖
+                        "hotline": "8000 DPI 精準追蹤", //炸炸
+                        "name": "MX Anywhere 3S<br>無線滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "price": "$2,990",
+                        "hot_price": "2,690", //熱賣價
+                    },
+
+                ],
+            },
+            {
+                // (版塊2-高效辦公 無往不利)
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR4S-A900HVANT", //連結
+                        "pic": "img/item/superlight_0531.jpg", //品圖
+                        "hotline": "LIGHTSPEED無線技術連線",
+                        "name": "PRO X SUPERLIGHT<br>無線輕量化滑鼠",
+                        "note": "",
+                        "price": "$4,490",
+                        "hot_price": "2,990",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR1N-A900GMFU7", //連結
+                        "pic": "img/item/superlight2_0531.jpg", //品圖
+                        "hotline": "HERO 2 32K感應器",
+                        "name": "PRO X SUPERLIGHT 2 <br>無線輕量化滑鼠",
+                        "note": "",
+                        "price": "$5,490",
+                        "hot_price": "4,290",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR7K-A900GMFYK", //連結
+                        "pic": "img/item/PROXTKL_0531.jpg", //品圖
+                        "hotline": "GX茶軸觸感按鍵軸", //炸炸
+                        "name": "PRO X Lightspeed<br>TKL無線機械式遊戲鍵盤 ", //品名
+                        "note": "", //價格前小標
+                        "price": "$6,990", //原價
+                        "hot_price": "5,990", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR7K-A900HDZ8E", //連結
+                        "pic": "img/item/PRO_X_60_0531.jpg", //品圖
+                        "hotline": "光軸觸發 高速反應", //炸炸
+                        "name": "PRO X 60%<br>無線三模電競鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "6,490", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR5F-A900HSVRP", //連結
+                        "pic": "img/item/G515.jpg", //品圖
+                        "hotline": "超薄時尚美學", //炸炸
+                        "name": "G515 TKL<br>輕薄機械式電競鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "2,490", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR1O-A900HGGH7", //連結
+                        "pic": $('#base').attr('href') + "img/item/PROXV2.jpg", //品圖
+                        "hotline": "青軸V2，無數字鍵設計", //炸炸
+                        "name": "G PRO<br>職業級競技機械式電競鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "$4,690", //原價
+                        "hot_price": "2,690", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR4S-A900IETPT", //連結
+                        "pic": "img/item/Rapid.jpg", //品圖
+                        "hotline": "極速觸發，精準操控", //炸炸
+                        "name": "Pro X TKL Rapid<br>磁性類比式鍵軸有線電競鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "$6,490", //原價
+                        "hot_price": "$5,990", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR7N-A900HSVEU",
+                        "pic": "img/item/G915.jpg",
+                        "hotline": "LIGHTSPEED無線技術",
+                        "name": "G915 X LIGHTSPEED RGB<br>無線機械式遊戲電競鍵盤",
+                        "note": "",
+                        "price": "$6,990",
+                        "hot_price": "6,490",
+                    },
+
+                ],
+            },
+            {
+                // (版塊3-職業電競 選手共創) 
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR1Z-A900EZHSV",
+                        "pic": "img/item/Lift-all_0527.jpg",
+                        "hotline": "適合亞洲中小手型使用",
+                        "name": "LIFT<br>人體工學垂直滑鼠",
+                        "note": "",
+                        "price": "$2,490",
+                        "hot_price": "2,290",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0V-A900GXDRW",
+                        "pic": "img/item/wavekeys_0210.jpg",
+                        "hotline": "減少壓力 、提高手腕支撐",
+                        "name": "Wave Keys<br>人體工學鍵盤",
+                        "note": "",
+                        "price": "$2,490",
+                        "hot_price": "2,290起",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR7T-A900BMROW", //連結
+                        "pic": "img/item/K860_0217.jpg", //品圖
+                        "hotline": "人體工學 弧形設計", //炸炸
+                        "name": "ERGO K860<br> 人體工學鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "3,990", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR1Z-A900BGHEC", //連結
+                        "pic": "img/item/Vertical_0527.jpg", //品圖
+                        "hotline": "57度角工學舒適抓握", //炸炸
+                        "name": "MX Vertical<br>減壓垂直滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "$2,990", //原價
+                        "hot_price": "2,790", //熱賣價
+                    },
+
+                ],
+            },
+            {
+                // (版塊4-人體工學 超舒適手感) 
+                content: [
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR1N-A900HH6L3", //連結
+                        "pic": "img/item/G502Xplus_0531.jpg", //品圖
+                        "hotline": "光學 X 機械複合式", //炸炸
+                        "name": "G502 X PLUS<br>RGB無線電競滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "$4,990", //原價
+                        "hot_price": "4,190", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR1N-A900HGGKX",
+                        "pic": "img/item/G502_X_L_0624.jpg",
+                        "hotline": "LIGHTSPEED無線技術",
+                        "name": "G502 X LIGHTSPEED<br>無線電競滑鼠",
+                        "note": "",
+                        "price": "3,990",
+                        "hot_price": "3,490",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR5F-A900HIC14", //連結
+                        "pic": "img/item/G502X_0531.jpg", //品圖
+                        "hotline": "可調整的DPI切換按鈕", //炸炸
+                        "name": "G502 X<br>高效能電競滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "$2,290", //原價
+                        "hot_price": "1,990", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/DSAR5F-A900IOFOB", //連結
+                        "pic": $('#base').attr('href') + "img/item/G502LS_0531.jpg", //品圖
+                        "hotline": "可調配重砝碼", //炸炸
+                        "name": "G502 Lightspeed<br>無線電競滑鼠", //品名
+                        "note": "", //價格前小標
+                        "price": "$4,990", //原價
+                        "hot_price": "2,490", //熱賣價
+                    },
+                ],
+            },
+            {
+                // (版塊5-熱血玩家 銷量冠軍) 
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0S-A900GO7NS",
+                        "pic": $('#base').attr('href') + "img/item/M350S_0527.jpg",
+                        "hotline": "時尚輕薄設計",
+                        "name": "M350s<br> 鵝卵石無線滑鼠",
+                        "note": "",
+                        "price": "",
+                        "hot_price": "699",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR9E-A900FWMWD", //連結
+                        "pic": $('#base').attr('href') + "img/item/Keys-Mini_0527.jpg", //品圖
+                        "hotline": "微凹鍵帽 完美敲擊", //炸炸
+                        "name": "MX Keys Mini<br>無線鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "3,990", //原價
+                        "hot_price": "2,590", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0S-A900I479S",
+                        "pic": "img/item/POP_MOUSE.jpg",
+                        "hotline": "限量送接收器",
+                        "name": "POP MOUSE<br>無線藍牙滑鼠",
+                        "note": "",
+                        "price": "",
+                        "hot_price": "990",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0V-A900I9H65",
+                        "pic": "img/item/popiconkeys.jpg",
+                        "hotline": "新增動作鍵 AI一鍵啟動",
+                        "name": "POP ICON KEYS<br>無線鍵盤",
+                        "note": "",
+                        "price": "",
+                        "hot_price": "1,990",
+                    },
+                ],
+            },
+            {
+                // (版塊6-時尚辦公 魅力無限)
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR2T-1900GNIJ5", //連結
+                        "pic": "img/item/PRO_Wheel_0531.jpg", //品圖
+                        "hotline": "雙重振動回饋技術", //炸炸
+                        "name": "G PRO 直驅式專業級<br>模擬賽車方向盤組", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "54,980", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DDSAR2T-A900FB1SN",
+                        "pic": "img/item/G923_0331.jpg",
+                        "hotline": "真實體驗回饋",
+                        "name": "G923<br>模擬賽車方向盤",
+                        "note": "",
+                        "price": "$13,890",
+                        "hot_price": "9,990",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR2T-A900FB17N", //連結
+                        "pic": "img/item/G29_0624.jpg", //品圖
+                        "hotline": "雙馬達力回饋", //炸炸
+                        "name": "G29<br>賽車方向盤", //品名
+                        "note": "", //價格前小標
+                        "price": "$10,690", //原價
+                        "hot_price": "8,990", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIH2-A9008WKOJ", //連結
+                        "pic": $('#base').attr('href') + "img/item/g560_0210.jpg", //品圖
+                        "hotline": "DTS:X 立體定位音效", //炸炸
+                        "name": "G560 電競音箱系統", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "6,490", //熱賣價
+                    },
+
+                ],
+            },
+            {
+                // (版塊7-飆速快感 比快更快)
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR5T-A900FNCKC", //連結
+                        "pic": "img/item/ZoneVibe_100.jpg", //品圖
+                        "hotline": "享受沈浸式音效", //炸炸
+                        "name": "Zone Vibe 100<br>無線藍牙耳機麥克風", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "2,790", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR2U-A900FXYOB", //連結
+                        "pic": "img/item/brio500_0527.jpg", //品圖
+                        "hotline": "超廣角不失真鏡頭",
+                        "name": "BRIO 500<br>網路攝影機",
+                        "note": "",
+                        "price": "",
+                        "hot_price": "3,590",
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR2U-A900B3RJ9", //連結
+                        "pic": $('#base').attr('href') + "img/item/streamcam_0527.jpg", //品圖
+                        "hotline": "智慧自動對焦與曝光", //炸炸
+                        "name": "StreamCam<br>USB 直播攝影機", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "3,390", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR26-A900AN6FP",
+                        "pic": $('#base').attr('href') + "img/item/SPOTLIGHT_0217.jpg",
+                        "hotline": "最遠達30公尺",
+                        "name": "SPOTLIGHT<br>簡報遙控器",
+                        "note": "",
+                        "price": "3,990",
+                        "hot_price": "3,490",
+                    },
+
+                ],
+            },
+            {
+                // (版塊8-遠端會議 世界零距離)
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR9Z-A900HOYN6", //連結
+                        "pic": "img/item/ComboTouch_Pro.jpg", //品圖
+                        "hotline": "全方位包覆 安全貼合", //炸炸
+                        "name": "Combo Touch 鍵盤保護套<br>iPad Pro (M4) 13吋", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "7,890", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR9Z-A900HOYMX", //連結
+                        "pic": "img/item/ComboTouch_Air.jpg", //品圖
+                        "hotline": "一秒拆卸與iPad配對與充電", //炸炸
+                        "name": "Combo Touch 鍵盤保護套<br>iPad Air (M2) 13吋", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "7,890", //熱賣價
+                    },
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR0V-A900HJGD5", //連結
+                        "pic": "img/item/ComboTouch_Pro_11.jpg", //品圖
+                        "hotline": "Apple smart connector", //炸炸
+                        "name": "Combo Touch 鍵盤保護套<br>iPad Pro (M4) 11吋", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "6,990", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSAR9Z-A900HNHW5", //連結
+                        "pic": "img/item/Keys-To-Go_2.jpg", //品圖
+                        "hotline": "精簡尺寸 好攜帶", //炸炸
+                        "name": "Keys-To-Go 2<br>iPad 平板鍵盤", //品名
+                        "note": "", //價格前小標
+                        "price": "", //原價
+                        "hot_price": "2,590", //熱賣價
+                    },
+                ],
+            },
+            {
+                // (版塊9-Logi for Mac 蘋果適用周邊)
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DSARAZ-A900HX3PU", //連結
+                        "pic": "img/item/Miniroll.jpg", //品圖
+                        "hotline": "IP67 防水防摔", //炸炸
+                        "name": "UE Miniroll<br>攜帶式藍牙喇叭", //品名
+                        "note": "", //價格前小標
+                        "price": "$2,190", //原價
+                        "hot_price": "1,890", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900HTAZI", //連結
+                        "pic": "img/item/MEGABOOM4.jpg", //品圖
+                        "hotline": "身臨其境的360°聲音", //炸炸
+                        "name": "UE MEGABOOM 4<br>防水無線藍牙喇叭 ", //品名
+                        "note": "", //價格前小標
+                        "price": "$6,990", //原價
+                        "hot_price": "6,090", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900FF2XB", //連結
+                        "pic": "img/item/wonderboom3.jpg", //品圖
+                        "hotline": "14小時超強續航力", //炸炸
+                        "name": "UE Wonderboom 3<br>防水藍牙喇叭", //品名
+                        "note": "", //價格前小標
+                        "price": "$3,190", //原價
+                        "hot_price": "2,190", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900HLNS1", //連結
+                        "pic": "img/item/EVERBOOM.jpg", //品圖
+                        "hotline": "重低音沉浸式音效", //炸炸
+                        "name": "UE EVERBOOM<br>便攜式防水藍牙喇叭", //品名
+                        "note": "", //價格前小標
+                        "price": "$6,990", //原價
+                        "hot_price": "7,790", //熱賣價
+                    },
+
+                ],
+            },
+
+            {
+                // (版塊10-專業音場 還原擬真) 
+                content: [
+
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900FF2UF", //連結
+                        "pic": "img/item/pa10/UEWonderboom3-1028.jpg", //品圖
+                        "hotline": "360度強勁低音", //炸炸
+                        "name": "UE Wonderboom 3<br>防水藍牙喇叭 (風格灰)", //品名
+                        "note": "折後", //價格前小標
+                        "price": "$3,190", //原價
+                        "hot_price": "2,640", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900HTAZI", //連結
+                        "pic": "img/item/pa10/MEGABOOM4_1028.jpg", //品圖
+                        "hotline": "震撼低音 效果更甚上一代", //炸炸
+                        "name": "UE MEGABOOM 4<br>防水無線藍牙喇叭", //品名
+                        "note": "折後", //價格前小標
+                        "price": "$6,990", //原價
+                        "hot_price": "6,490", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900G8R80", //連結
+                        "pic": "img/item/pa10/HYPERBOOM-1028.jpg", //品圖
+                        "hotline": "360度環繞 沉浸臨場感", //炸炸
+                        "name": "UE HYPERBOOM<br>可攜式藍牙派對喇叭", //品名
+                        "note": "折後", //價格前小標
+                        "price": "14,990", //原價
+                        "hot_price": "14,490", //熱賣價
+                    },
+                    {
+                        "link": "https://24h.pchome.com.tw/prod/DCAIFF-A900HLNPD", //連結
+                        "pic": "img/item/pa10/WB4_1028.jpg", //品圖
+                        "hotline": "令人驚嘆的IP67等級", //炸炸
+                        "name": "UE WONDERBOOM 4叭<br>防水無線藍牙喇", //品名
+                        "note": "折後", //價格前小標
+                        "price": "3,190", //原價
+                        "hot_price": "3,190", //熱賣價
+                    },
+
+                ],
+            },
+            {
+                // (版塊11-創造聲活 多變音效體驗) 
+                content: [
+
+                ],
+            },
+
+            {
+                // (版塊-12) 
+                content: [
+
+                ],
+            },
+            {
+                // (版塊-13)
+                content: [
+
+                ],
+            },
+
+        ];
+        function html(dataNum, divID) {
+            var html_themePD = '';
+            for (var i = 0; i < themePD[dataNum].content.length; i++) {
+                // console.log(themePD[dataNum].content[i]);
+                html_themePD += '<li class="col-6 col-md-6 col-lg-3"><a href="' + themePD[dataNum].content[i]['link'] + '" target="_blank">';
+                html_themePD += '<div class=""><img src="" class="d-block"></div><img src="' + themePD[dataNum].content[i]['pic'] + '" class="d-block">';
+                html_themePD += '<div class="hotline">' + themePD[dataNum].content[i]['hotline'] + '</div>';
+                html_themePD += '<div class="pd_title">' + themePD[dataNum].content[i]['name'] + '</div>';
+                html_themePD += '<div class="price"><i>' + themePD[dataNum].content[i]['price'] + '</i><small>' + themePD[dataNum].content[i]['note'] + '</small> <small>$</small>' + themePD[dataNum].content[i]['hot_price'] + '</div>';
+                html_themePD += '</a></li>';
+            }
+            $(divID).html(html_themePD);
+        }
+        html(0, '#section_01');
+        html(1, '#section_02');
+        html(2, '#section_03');
+        html(3, '#section_04');
+        html(4, '#section_05');
+        html(5, '#section_06');
+        html(6, '#section_07');
+        html(7, '#section_08');
+        html(8, '#section_09');
+        html(9, '#section_10');
+        html(10, '#section_11');
+        html(11, '#section_12');
+        html(12, '#section_13');
+
+
+        //插入倒數 //		
+        Vue.component('count-down', {
+            template: `
+    <p>{{ time }}</p>
+  `,
+            data() {
+                return {
+                    time: '',
+                    flag: false
+                }
+            },
+            mounted() {
+                let time = setInterval(() => {
+                    if (this.flag == true) {
+                        clearInterval(time)
+                    }
+                    this.timeDown()
+                }, 500)
+            },
+            props: {
+                endTime: {
+                    type: String
+                }
+            },
+            methods: {
+                timeDown() {
+                    const endTime = new Date(this.endTime)
+                    const nowTime = new Date()
+                    let leftTime = parseInt((endTime.getTime() - nowTime.getTime()) / 1000)
+                    let d = parseInt(leftTime / (24 * 60 * 60))
+                    let h = this.formate(parseInt(leftTime / (60 * 60) % 24))
+                    let m = this.formate(parseInt(leftTime / 60 % 60))
+                    let s = this.formate(parseInt(leftTime % 60))
+                    if (leftTime <= 0) {
+                        this.flag = true
+                        this.$emit('time-end')
+                    }
+                    this.time = `活動開始倒數 ${d} 天 ${h} 時 ${m} 分 ${s} 秒`
+                },
+                formate(time) {
+                    if (time >= 10) {
+                        return time
+                    } else {
+                        return `0${time}`
+                    }
+                }
+            }
+        })
+
+        let app = new Vue({
+            el: '.count-down',
+            data() {
+                return {
+                    message: '正在倒计时',
+                    endTime: '2025-08-07 24:00:00'
+                }
+            }
+        })
+
+
+    </script>
+    <script type="text/javascript" src="js/bootstrap_4.2.1.min.js"></script>
+    <script type="text/javascript" src="js/swiper.min.js"></script>
+    <script type="text/javascript" src="js/common_theme.js"></script>
+    </script>
+
+    <!-- 導入gsap -->
+    <script src="js/gsap.min.js"></script>
+    <!-- 導入滾動觸發 -->
+    <script src="js/ScrollTrigger.min.js"></script>
+    <!-- 導入滾動動畫 -->
+    <script src="js/scroll.js"></script>
+
+</body>
+
+</html>

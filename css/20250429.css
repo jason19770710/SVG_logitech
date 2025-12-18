@@ -1,0 +1,17 @@
+.chtopdown {
+    margin: -50px auto -60px;
+}
+
+
+/* 當寬度低於或等於768px時 */
+@media (max-width: 768px) {
+}
+
+/* 當寬度低於或等於576px時 */
+@media screen and (max-width: 576px) {
+	
+	.chtopdown {
+    margin: -35px auto -45px;
+}
+	
+}

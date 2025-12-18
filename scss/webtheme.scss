@@ -1,0 +1,36 @@
+#main_slider {
+    padding: 0;
+    position: relative;
+    z-index: 5;
+    width: 1140px;
+    height: auto;
+    max-width: 95%;
+    .swiper-pagination {
+        bottom: -4%;
+    }
+}
+@media only screen and (max-width: 1279px) {
+    .wrap {
+        background-size: 215% !important;
+    }
+}
+@media only screen and (max-width: 768px) {
+    #main_slider {
+        width: 100%;
+        max-width: none;
+        .swiper-pagination {
+            bottom: -3vw;
+        }
+        img.mb {
+            display: block;
+        }
+        img.pc {
+            display: none !important;
+        }
+    }
+}
+@media only screen and (max-width: 767px) {
+    #main_slider .swiper-pagination {
+        bottom: -5vw;
+    }
+}
